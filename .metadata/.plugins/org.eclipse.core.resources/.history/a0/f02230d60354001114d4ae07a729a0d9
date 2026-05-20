@@ -1,0 +1,22 @@
+package states;
+
+import java.util.EnumMap;
+import java.util.Map;
+
+import enums.OrderStatus;
+
+/*
+ * Factory/registry for order states.
+ *
+ * Why registry instead of if-else chain:
+ * OrderManager asks this factory for the object matching current OrderStatus.
+ * Transition rules live in concrete state classes. Adding a new state mainly
+ * means creating a new state class and registering it here.
+ *
+ * Stateless state objects:
+ * These classes contain only transition rules, no order-specific fields. One
+ * shared instance per status is enough and thread-safe.
+ */
+public class OrderStateFactory {
+	private static final Map<OrderStatus, OrderState> STATES = new EnumMap<>(OrderStatus.class);
+}

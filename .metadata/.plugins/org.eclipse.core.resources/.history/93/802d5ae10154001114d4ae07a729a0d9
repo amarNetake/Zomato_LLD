@@ -1,0 +1,19 @@
+package states;
+
+import enums.OrderStatus;
+
+public class PreparingOrderState implements OrderState{
+
+	@Override
+	public OrderStatus getStatus() {
+		return OrderStatus.PREPARING;
+	}
+
+	@Override
+	public boolean canMoveTo(OrderStatus nextStatus) {
+		return nextStatus == OrderStatus.OUT_FOR_DELIVERY;
+	}
+	
+	
+
+}
